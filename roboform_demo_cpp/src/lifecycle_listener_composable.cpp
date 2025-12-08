@@ -54,57 +54,6 @@ public:
   rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn
   on_configure(const rclcpp_lifecycle::State &)
   {
-    // Create subscription that can receive IPC messages
-    sub_ = this->create_subscription<std_msgs::msg::String>(
-      "lifecycle_chatter",
-      10,
-      [this](std_msgs::msg::String::ConstSharedPtr msg) {
-        // Get the memory address where we received the message
-        const void* subscriber_addr = static_cast<const void*>(msg.get());
-        std::ostringstream sub_addr_stream;
-        sub_addr_stream << "0x" << std::hex << std::setw(12) << std::setfill('0') 
-                       << reinterpret_cast<uintptr_t>(subscriber_addr);
-        
-        // Extract the publisher's address from the message data
-        // Message format: "[addr:0x123456789abc] HelloWorld #42"
-        std::string pub_addr_str = "unknown";
-        std::string data = msg->data;
-        size_t start = data.find("[addr:");
-        if (start != std::string::npos) {
-          start += 6; // length of "[addr:"
-          size_t end = data.find("]", start);
-          if (end != std::string::npos) {
-            pub_addr_str = data.substr(start, end - start);
-          }
-        }
-        
-        // Compare addresses: if they match, it's IPC (zero-copy)
-        bool is_ipc = (pub_addr_str == sub_addr_stream.str());
-        std::string verdict = is_ipc ? "✅ IPC - ZERO-COPY!" : "📦 DDS - COPIED";
-        std::string explanation = is_ipc ? 
-          "Publisher and subscriber share same memory" : 
-          "Message was serialized and copied to new memory";
-        
-        RCLCPP_INFO(
-          get_logger(),
-          "\n  📨 Received: '%s'\n"
-          "  📍 Publisher addr:  %s\n"
-          "  📍 Subscriber addr: %s\n",
-          // "  🔍 Addresses %s\n"
-          // "  %s\n"
-          // "  ➜ %s",
-          msg->data.c_str(),
-          pub_addr_str.c_str(),
-          sub_addr_stream.str().c_str()
-          // is_ipc ? "MATCH" : "DIFFER",
-          // verdict.c_str(),
-          // explanation.c_str()
-        );
-
-
-      }
-    );
-
     RCLCPP_INFO(get_logger(), "Listener configured - monitoring IPC on 'lifecycle_chatter'");
     return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
   }
@@ -114,6 +63,68 @@ public:
   on_activate(const rclcpp_lifecycle::State & state)
   {
     LifecycleNode::on_activate(state);
+    // Create subscription that can receive IPC messages
+    sub_ = this->create_subscription<std_msgs::msg::String>(
+      "lifecycle_chatter",
+      10,
+      [this](std_msgs::msg::String::ConstSharedPtr msg) {
+        try {
+          // Get the memory address where we received the message
+          const void* subscriber_addr = static_cast<const void*>(msg.get());
+          std::ostringstream sub_addr_stream;
+          sub_addr_stream << "0x" << std::hex << std::setw(12) << std::setfill('0') 
+                        << reinterpret_cast<uintptr_t>(subscriber_addr);
+          
+          // Extract the publisher's address from the message data
+          // Message format: "[addr:0x123456789abc] HelloWorld #42"
+          std::string pub_addr_str = "unknown";
+          std::string data = msg->data;
+          size_t start = data.find("[addr:");
+          if (start != std::string::npos) {
+            start += 6; // length of "[addr:"
+            size_t end = data.find("]", start);
+            if (end != std::string::npos) {
+              pub_addr_str = data.substr(start, end - start);
+            }
+          }
+          
+          // Compare addresses: if they match, it's IPC (zero-copy)
+          bool is_ipc = (pub_addr_str == sub_addr_stream.str());
+          std::string verdict = is_ipc ? "✅ IPC - ZERO-COPY!" : "📦 DDS - COPIED";
+          std::string explanation = is_ipc ? 
+            "Publisher and subscriber share same memory" : 
+            "Message was serialized and copied to new memory";
+          
+          RCLCPP_INFO(
+            get_logger(),
+            "\n  📨 Received: '%s'\n"
+            "  📍 Publisher addr:  %s\n"
+            "  📍 Subscriber addr: %s\n",
+            // "  🔍 Addresses %s\n"
+            // "  %s\n"
+            // "  ➜ %s",
+            msg->data.c_str(),
+            pub_addr_str.c_str(),
+            sub_addr_stream.str().c_str()
+            // is_ipc ? "MATCH" : "DIFFER",
+            // verdict.c_str(),
+            // explanation.c_str()
+          );
+
+          static int count = 12;
+          RCLCPP_WARN(get_logger(), "Listener will crash in %d counts", count);
+          if (--count < 0) {
+            RCUTILS_LOG_WARN_NAMED(get_name(), "Crashing subscriber...");
+            throw std::runtime_error("Simulating error on subscriber callback");
+          }
+        }
+        catch(std::exception& e) {
+          // handle error
+          RCUTILS_LOG_ERROR_NAMED(get_name(), "%s", e.what());
+          trigger_transition(7);  // shutdown
+        }
+      }
+    );
     RCUTILS_LOG_INFO_NAMED(get_name(), "Listener activated - ready to receive messages");
     return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
   }
@@ -123,6 +134,7 @@ public:
   on_deactivate(const rclcpp_lifecycle::State & state)
   {
     LifecycleNode::on_deactivate(state);
+    sub_.reset();
     RCUTILS_LOG_INFO_NAMED(get_name(), "Listener deactivated");
     return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
   }
@@ -146,6 +158,16 @@ public:
       "Listener shutdown from state %s.",
       state.label().c_str());
     return rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn::SUCCESS;
+  }
+
+  /// Callback for deactivating the listener
+  rclcpp_lifecycle::node_interfaces::LifecycleNodeInterface::CallbackReturn
+  on_error(const rclcpp_lifecycle::State & state)
+  {
+    
+    sub_.reset();
+    RCUTILS_LOG_ERROR_NAMED(get_name(), "Listener crashed");
+    return LifecycleNode::on_error(state);
   }
 
 private:

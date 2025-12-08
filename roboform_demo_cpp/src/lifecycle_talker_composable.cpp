@@ -127,7 +127,7 @@ public:
     {
         RCLCPP_FATAL(this->get_logger(), "[%s] Caught exception in publish callback!", get_name());
         // Trigger shutdown transition
-        throw std::runtime_error("Countdown expired - simulating uncaught crash!");
+        // throw std::runtime_error("Countdown expired - simulating uncaught crash!");
         trigger_transition(7);  // shutdown
     }
   }

@@ -6,11 +6,11 @@ echo ""
 
 # Array of all nodes
 nodes=(
+    "/lc_listener_ipc"
+    "/lc_listener_dds"
     "/lc_talker_critical"
     "/lc_talker_sensor1"
     "/lc_talker_sensor2"
-    "/lc_listener_ipc"
-    "/lc_listener_dds"
 )
 
 echo "Configuring all nodes..."

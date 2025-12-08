@@ -1,0 +1,32 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/home/guiribeiro/ros2_ws/install/roboform_demo_py/lib/python3.10/site-packages",
+        "/home/guiribeiro/roboform/backend/install/data_flow/lib/python3.10/site-packages",
+        "/home/guiribeiro/roboform/backend/install/scanner_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/roboform_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/joystick_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/gui_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/controller_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/ipc_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/grpc_relay_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/data_flow_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/core_interfaces/local/lib/python3.10/dist-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/guiribeiro/ros2_ws/install/roboform_demo_py/lib/python3.10/site-packages",
+        "/home/guiribeiro/roboform/backend/install/data_flow/lib/python3.10/site-packages",
+        "/home/guiribeiro/roboform/backend/install/scanner_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/roboform_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/joystick_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/gui_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/controller_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/ipc_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/grpc_relay_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/data_flow_interfaces/local/lib/python3.10/dist-packages",
+        "/home/guiribeiro/roboform/backend/install/core_interfaces/local/lib/python3.10/dist-packages",
+        "/opt/ros/humble/lib/python3.10/site-packages",
+        "/opt/ros/humble/local/lib/python3.10/dist-packages"
+    ]
+}

@@ -79,4 +79,10 @@ install(DIRECTORY
   DESTINATION share/${PROJECT_NAME}/
 )
 
+# Install Python scripts
+install(PROGRAMS
+  launch/container_monitor.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 ament_package()

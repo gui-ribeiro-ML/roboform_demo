@@ -1,0 +1,37 @@
+{
+  "configurations": [
+    {
+      "browse": {
+        "databaseFilename": "${default}",
+        "limitSymbolsToIncludedHeaders": false
+      },
+      "includePath": [
+        "/home/guiribeiro/roboform/backend/install/scanner_pkg/include/**",
+        "/home/guiribeiro/roboform/backend/install/ipc_sim_pkg/include/**",
+        "/home/guiribeiro/roboform/backend/install/roboform_pkg/include/**",
+        "/home/guiribeiro/roboform/backend/install/scanner_interfaces/include/**",
+        "/home/guiribeiro/roboform/backend/install/roboform_interfaces/include/**",
+        "/home/guiribeiro/roboform/backend/install/joystick_pkg/include/**",
+        "/home/guiribeiro/roboform/backend/install/joystick_interfaces/include/**",
+        "/home/guiribeiro/roboform/backend/install/ipc_pkg/include/**",
+        "/home/guiribeiro/roboform/backend/install/gui_interfaces/include/**",
+        "/home/guiribeiro/roboform/backend/install/controller_interfaces/include/**",
+        "/home/guiribeiro/roboform/backend/install/ipc_interfaces/include/**",
+        "/home/guiribeiro/roboform/backend/install/grpc_relay_client/include/**",
+        "/home/guiribeiro/roboform/backend/install/grpc_relay_interfaces/include/**",
+        "/home/guiribeiro/roboform/backend/install/data_flow_interfaces/include/**",
+        "/home/guiribeiro/roboform/backend/install/core_interfaces/include/**",
+        "/home/guiribeiro/roboform/backend/install/common_libraries/include/**",
+        "/opt/ros/humble/include/**",
+        "/home/guiribeiro/ros2_ws/src/roboform_demo/roboform_demo_cpp/include/**",
+        "/usr/include/**"
+      ],
+      "name": "ROS",
+      "intelliSenseMode": "gcc-x64",
+      "compilerPath": "/usr/bin/gcc",
+      "cStandard": "gnu11",
+      "cppStandard": "c++14"
+    }
+  ],
+  "version": 4
+}

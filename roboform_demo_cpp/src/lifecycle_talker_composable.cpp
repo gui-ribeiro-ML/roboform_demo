@@ -114,13 +114,14 @@ public:
                             get_name());
                 throw std::runtime_error("Countdown expired - simulating crash!");
             }
-        }
+        
 
-        // We independently from the current state call publish on the lifecycle
-        // publisher.
-        // Only if the publisher is in an active state, the message transfer is
-        // enabled and the message actually published.
-        pub_->publish(std::move(msg));
+          // We independently from the current state call publish on the lifecycle
+          // publisher.
+          // Only if the publisher is in an active state, the message transfer is
+          // enabled and the message actually published.
+          pub_->publish(std::move(msg));
+        }
     }
     catch(...)
     {

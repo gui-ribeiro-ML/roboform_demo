@@ -89,17 +89,19 @@ public:
           get_logger(),
           "\n  📨 Received: '%s'\n"
           "  📍 Publisher addr:  %s\n"
-          "  📍 Subscriber addr: %s\n"
-          "  🔍 Addresses %s\n"
-          "  %s\n"
-          "  ➜ %s",
+          "  📍 Subscriber addr: %s\n",
+          // "  🔍 Addresses %s\n"
+          // "  %s\n"
+          // "  ➜ %s",
           msg->data.c_str(),
           pub_addr_str.c_str(),
-          sub_addr_stream.str().c_str(),
-          is_ipc ? "MATCH" : "DIFFER",
-          verdict.c_str(),
-          explanation.c_str()
+          sub_addr_stream.str().c_str()
+          // is_ipc ? "MATCH" : "DIFFER",
+          // verdict.c_str(),
+          // explanation.c_str()
         );
+
+
       }
     );
 
